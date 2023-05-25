@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# pbs-nag-buster.sh (v04) https://github.com/enginefeeder101/pve-nag-buster/tree/pbs
+# pbs-nag-buster.sh (v05) https://github.com/enginefeeder101/pve-nag-buster/tree/pbs
 # Copyright (C) 2019 /u/seaQueue (reddit.com/u/seaQueue)
 #
 # Removes Proxmox Backup Server license nags automatically after updates
@@ -28,6 +28,17 @@ SCRIPT="$(basename "$0")"
 if grep -qs "$NAGTOKEN" "$NAGFILE" > /dev/null 2>&1; then
   echo "$SCRIPT: Removing Nag ..."
   sed -i.orig "s/$NAGTOKEN/false/g" "$NAGFILE"
+  systemctl restart proxmox-backup-proxy.service
+fi
+
+NAGTOKEN="status.toLowerCase() === 'active'"
+NAGFILE="/usr/share/javascript/proxmox-backup/js/proxmox-backup-gui.js"
+
+# disable license nag: https://dannyda.com/2020/11/13/how-to-remove-you-do-not-have-a-valid-subscription-for-this-server-from-proxmox-backup-server-pbs-1-0-1/
+
+if grep -qs "$NAGTOKEN" "$NAGFILE" > /dev/null 2>&1; then
+  echo "$SCRIPT: Removing Nag ..."
+  sed -i.orig "s/$NAGTOKEN/true/g" "$NAGFILE"
   systemctl restart proxmox-backup-proxy.service
 fi
 

@@ -2,7 +2,7 @@
 # shellcheck disable=SC2064
 set -eu
 
-# pbs-nag-buster (v04) https://github.com/foundObjects/pbs-nag-buster
+# pbs-nag-buster (v05) https://github.com/foundObjects/pbs-nag-buster
 # Copyright (C) 2019 /u/seaQueue (reddit.com/u/seaQueue)
 #
 # Removes Proxmox Backup Server license nags automatically after updates
@@ -136,12 +136,12 @@ _install() {
 # Important: if you're not me you should probably decode this and read it to make sure I'm not doing
 #            something malicious like mining dogecoin or stealing your valuable cat pictures
 
-# pbs-nag-buster.sh (v04) encoded below:
+# pbs-nag-buster.sh (v05) encoded below:
 
 emit_script() {
   base64 -d << 'YEET' | unxz
-/Td6WFoAAATm1rRGAgAhARwAAAAQz1jM4AYkA6NdABGIQkY99BY0cwoNj8U0dcgO2HeNy1wDK4pt
-y340r031QTASEmK61RyBNB4L/Pxy/WJQkDyGooeKoRsqHCiVxio2Sqd8m531n+IyTnHF6vxmTylf
+/Td6WFoAAATm1rRGAgAhARwAAAAQz1jM4Af6BARdABGIQkY99BY0cwoNj8U0dcgO2HeNy1wDK4pt
+y340r031QTASEmLAjxGvxlnbZK+0S2JQkDyGooeKoRsqHCiVxio2Sqd8m531n+IyTnHF6vxmTylf
 Rk43kzP4jL3mAS2tOMLpgh4ze2rGsZlm6TozBxqAJ8J6DvFUKQGLKRrwF4FBIY4bC7/j0Nj7+PTu
 Nq+r2bQ3mc1B8yJa11yVteVdO7F1MaTQ7xq8jVODwURRtc5a56SHdusRXMlCSTL+ayN8XjABnjOx
 tReU0eMOrw5/rtFvxvf52Pv8M0sEhf6q0rlOqOTWWVL+Apm+gCxnMA/zhLOKplyCG1MEfr+5d8V+
@@ -150,14 +150,16 @@ pL9O0sPmJuPaTtsW2CeC2rkytGdiuVQKkc238653XXlqVrYp2+MV2sb+8/U19h11Y4H7KrQEfaJR
 D8IiFHlFGO+FdFQ5iF1FeAEEOTClWn38fJ8QJdp+OgkCqN88KxEpj/4h1vfQXR81ert36SQ4VCvJ
 Msw6OKjrK0FZ9Vs5fAfl4yUTckUUAJBZW/hOViTgYe3hCdKJD3qLuS127ogZl9CSNQG1uv46OB3Y
 9zxEiB8lVu3/s3Z4zbI/NFqzP9u1ssWfgAeYe94UxWiZE/ggnDXD15GjkC+3jgqraK3poZVjCVM6
-qGgtSs1TFAnmg1bAiZLyrrB3ikLmL3xjAXKHTd9axNuxzItlUCZs9qPHb364++x+Mam9ZyBf6ZAh
-aldgXN/IPSfw/841f5F1aCdOa1PHp6OP8CW2ivQQXz6NNJMTWF2Gn3eJSTja1v2ZJNgYoZVsGOjw
-PEUj9nSfyUzrg4brL4p0z0xViNy5iWFPZbfbxLceyyft7kLUkbE9RM7O6F/ALLO1XWKi/AWOdWBV
-7mave80zU/MgtT4EslvZLk5NjEi1cBKQC9mxsOd7jvwqD03mdcl7ZImwI8y94fGsHdbbyHsXjxvf
-kdZ7Zct6RCWRIqj/M0xsC7tm57k7h3n/Eq8cncPdPmnsUqtcCWXdbG3bP9srzkyx8Yb0miV9BtiX
-/DK+iKMJlqcd86p+5EGYLm47BsBZHvHjGFZvTFLCmbpVwoulF2KBMNaiD84p4WjpWd8IDQejv9FZ
-ZHgGt4s5UOpaTTRSeA9vSvFwWpZd7ykYVTzn/ocMxvna7b362s2k0uoyNBlw1gnk1qEAAOhRU0Zf
-qhgxAAG/B6UMAAA+uUbpscRn+wIAAAAABFla
+qGgtSjRqIkeaAM3lhtG+dhcW5Lwek/0wgrZzXkb0BNfyTqGZHtg+pn99yVmcNbW9ae/7l46fbM8s
+0njqumEU6S7S8GCw2UUGCbHxynA3h7Ak2imjCWaikkm2lFEOBr6/8PdRiVaSiKgFCY22mEjy1k43
+naxYFK7kG7IcxBjsGtwPF39xw6Payat0hWuhA6gKgdlxhv4VJLLG4A7W6HOzdQWFdkMdeYLkx46A
+s+3XdipAg/0FhXe9qKDuZGTZiZyawIsIFd7r/MpxroKC+cfqhmWxjesbgMQK5X0x7oA4XBLbD/4G
+ZspaIMzc1FUyq2nla2yyAJpnhIrokFVuknm8ZyCT9vL6AX7l44ZTwmnXuGEkDeg7ZKV2vQsdMirY
+XX9uGGCWDR2FnXmu67sFMfBNjT2bLg9u0otjkrjalxne5EL2Wv8CleDkDuhapwZfIcmuKSeL1nd/
+sxRqfRXUzwcAOUmnrj8EdhUFz6ZaDVnXkXfF40zbqaAErQB+2nzmHeTLftQd9IiNAiCQg3VvJ28Z
+11kmZoTlAR17KmiwXjwAzlz7fgYQnoSBZb6NDSk0/ip1NiGApwcSXqjxTzEvbq11Kbk3Ns4fG3eK
+ont4OqDdLTeRQs1LFHYa7VOXjZulQoTfFOQqasxQzHb9AFFIeTCEo7RbAAGgCPsPAABpWAKwscRn
++wIAAAAABFla
 YEET
 }
 
