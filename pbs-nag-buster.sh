@@ -1,9 +1,9 @@
 #!/bin/sh
 #
-# pve-nag-buster.sh (v04) https://github.com/foundObjects/pve-nag-buster
+# pbs-nag-buster.sh (v04) https://github.com/enginefeeder101/pve-nag-buster/tree/pbs
 # Copyright (C) 2019 /u/seaQueue (reddit.com/u/seaQueue)
 #
-# Removes Proxmox VE 6.x+ license nags automatically after updates
+# Removes Proxmox Backup Server license nags automatically after updates
 #
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License
@@ -28,14 +28,14 @@ SCRIPT="$(basename "$0")"
 if grep -qs "$NAGTOKEN" "$NAGFILE" > /dev/null 2>&1; then
   echo "$SCRIPT: Removing Nag ..."
   sed -i.orig "s/$NAGTOKEN/false/g" "$NAGFILE"
-  systemctl restart pveproxy.service
+  systemctl restart proxmox-backup-proxy.service
 fi
 
 # disable paid repo list
 
-PAID_BASE="/etc/apt/sources.list.d/pve-enterprise"
+PAID_BASE="/etc/apt/sources.list.d/pbs-enterprise"
 
 if [ -f "$PAID_BASE.list" ]; then
-  echo "$SCRIPT: Disabling PVE paid repo list ..."
+  echo "$SCRIPT: Disabling PBS paid repo list ..."
   mv -f "$PAID_BASE.list" "$PAID_BASE.disabled"
 fi
