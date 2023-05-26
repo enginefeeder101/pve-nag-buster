@@ -15,13 +15,13 @@ Last updated for: pve-manager/6.4-4/337d6701 (running kernel: 5.4.106-1-pve)
 ### How does it work?
 
 The included hook script removes the "unlicensed node" popup nag from the web
-gui and disables the pve-enterprise repository list. This script is called
-every time a package updates the web gui or the pve-enterprise source list and
+gui and disables the pbs-enterprise repository list. This script is called
+every time a package updates the web gui or the pbs-enterprise source list and
 will only run if packages containing those files are changed.
 
-The installer installs the dpkg hook script, adds the pve-no-subscription repo list
+The installer installs the dpkg hook script, adds the pbs-no-subscription repo list
 and calls the hook script once. There are no external dependencies beyond the base
-packages installed with PVE by default.
+packages installed with PBS by default.
 
 ### Installation
 ```sh
